@@ -88,6 +88,7 @@
 
 // --- Настройки документа ---
 #let doc-init(body) = {
+  set document(title: "Теория кодирования. Конспект курса")
   set page(
     paper: "a4",
     margin: (top: 2.2cm, bottom: 2.2cm, left: 2.2cm, right: 2.2cm),
@@ -98,6 +99,10 @@
   )
   set text(font: "Libertinus Serif", size: 10.5pt, lang: "ru")
   set heading(numbering: "1.1")
+  show heading.where(level: 1): it => {
+    pagebreak(weak: true)
+    text(fill: rgb("#1a4d80"), it)
+  }
   set par(justify: true, leading: 0.68em)
   set enum(indent: 1em)
   set list(indent: 1em, tight: false)
@@ -109,7 +114,7 @@
     #v(0.5cm)
     #text(size: 14pt)[Конспект курса]
     #v(0.5cm)
-    #text(size: 11pt, fill: gray)[По материалам лекций]
+    #text(size: 11pt, fill: gray)[По лекциям П. В. Трифонова в Университете ИТМО]
   ]
   pagebreak()
 
